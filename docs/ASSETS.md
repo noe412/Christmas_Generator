@@ -16,6 +16,19 @@ Von Freesound bezogen (Vorhör-Fassung in 128 kbit/s), Stille am Anfang entfernt
 
 CC0 erlaubt jede Nutzung ohne Namensnennung; die Urheber sind hier trotzdem genannt.
 
+### Von Pixabay (vom Maintainer heruntergeladen und bereitgestellt)
+
+Die Dateinamen folgen dem Download-Muster von Pixabay (Urheber, Titel, Inhalts-ID). Die Seiten selbst wurden nicht online geprüft; die Inhalts-ID führt zur Quelle (`https://pixabay.com/` → Suche nach der ID). Aufbereitet wie oben (15 s, −17 LUFS).
+
+| Datei                                   | Dauer  | Original (Urheber)                                                                | Pixabay-ID | Lizenz                                                                  |
+| --------------------------------------- | ------ | --------------------------------------------------------------------------------- | ---------- | ----------------------------------------------------------------------- |
+| `sounds/christmas-celebration-logo.mp3` | 15,0 s | „Christmas Celebration Event Logo Version (Christmas Preparations)“ (bombinsound) | 637680     | [Pixabay Content License](https://pixabay.com/service/license-summary/) |
+| `sounds/christmas-music.mp3`            | 15,0 s | „Christmas – Christmas Music“ (tatamusic), Ausschnitt aus 2:18 min                | 641388     | [Pixabay Content License](https://pixabay.com/service/license-summary/) |
+| `sounds/christmas-tune.mp3`             | 15,0 s | „Christmas“ (tunetank), Ausschnitt aus 1:43 min                                   | 347469     | [Pixabay Content License](https://pixabay.com/service/license-summary/) |
+| `sounds/christmas-logo.mp3`             | 15,0 s | „Christmas – Christmas Logo“ (gr0za)                                              | 638446     | [Pixabay Content License](https://pixabay.com/service/license-summary/) |
+
+Die Pixabay Content License erlaubt die kostenlose Nutzung ohne Namensnennung, auch kommerziell; nicht erlaubt ist unter anderem der Weiterverkauf der Dateien als eigenständige Werke.
+
 ### Mit Vorbehalt (auf ausdrücklichen Wunsch des Maintainers)
 
 | Datei                                 | Dauer  | Titel / Urheber                                                  | Quelle                                                | Lizenz                                      |

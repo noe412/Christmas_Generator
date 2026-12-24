@@ -17,7 +17,7 @@ Vorschau unter <https://noe412.github.io/Christmas_Generator/v2/>; die stabile V
 - Runden: Liste „Already drawn“ und „New round“; Gezogene werden gespeichert.
 - Schalter für Ton und Animationen (beide gespeichert); Animationen folgen standardmäßig „Bewegung reduzieren“ des Systems.
 - Offline-App (PWA): installierbar, nach dem ersten Besuch ohne Internet nutzbar; „Install“-Button und Offline-Anzeige.
-- Vier neue Sounds von Freesound (insgesamt 13); Quellen und Lizenzen in `docs/ASSETS.md`. Einer davon ist ein Filmdialog-Clip mit zweifelhafter Freigabe, siehe dort.
+- Acht neue Sounds (insgesamt 17): vier von Freesound, vier von Pixabay; Quellen und Lizenzen in `docs/ASSETS.md`. Einer davon ist ein Filmdialog-Clip mit zweifelhafter Freigabe, siehe dort.
 - Schriften Fraunces und Inter (selbst gehostet).
 
 ### Geändert

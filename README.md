@@ -56,7 +56,7 @@ Beide Adressen funktionieren auf jedem Gerät im Browser. Version 2.0 lässt sic
 - 💾 **Persistenz & Austausch** – Teilnehmer, Runde und Ton-Einstellung bleiben lokal gespeichert; Import/Export als JSON.
 - 🖼️ **Slideshow** – eigene Fotos laufen hinter der Auslosung.
 - 🖥️ **Präsentationsmodus** – Vollbild mit großer Bühne und kompakter Steuerung.
-- 🎵 **Jingles** – zufällig einer von 13 Weihnachtssounds, per Klick stummschaltbar.
+- 🎵 **Jingles** – zufällig einer von 17 Weihnachtssounds, per Klick stummschaltbar.
 - ⌨️ **Tastatursteuerung** – Start mit `Enter` / `Leertaste`.
 - ♿ **Barrierearm** – fokussierbare Schublade (Radix Dialog), Live-Regionen, `prefers-reduced-motion`.
 - 🔒 **Privacy by Design** – strikte CSP, selbst gehostete Schriften, keine externen Requests.
