@@ -5,7 +5,7 @@ on:
   push:
     # The 2.0 preview branch also runs CI on push; a green run triggers the
     # Pages deploy on main, which publishes this branch under /v2/.
-    branches: [main, claude/gifted-wozniak-djv7qb]
+    branches: [main, claude/christmas-generator-v2]
 
 permissions:
   contents: read

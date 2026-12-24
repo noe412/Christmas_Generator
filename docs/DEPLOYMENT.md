@@ -21,10 +21,10 @@ npm run preview    # http://localhost:4173/Christmas_Generator/
 
 Der Workflow [`deploy.yml`](../.github/workflows/deploy.yml) veröffentlicht **zwei Versionen auf einer Seite**:
 
-| Version        | Quelle                                                            | Adresse                                            |
-| -------------- | ----------------------------------------------------------------- | -------------------------------------------------- |
-| Stabil (1.1)   | `main`                                                            | <https://noe412.github.io/Christmas_Generator/>    |
-| Vorschau (2.0) | `claude/gifted-wozniak-djv7qb` (`PREVIEW_BRANCH` in `deploy.yml`) | <https://noe412.github.io/Christmas_Generator/v2/> |
+| Version        | Quelle                                                             | Adresse                                            |
+| -------------- | ------------------------------------------------------------------ | -------------------------------------------------- |
+| Stabil (1.1)   | `main`                                                             | <https://noe412.github.io/Christmas_Generator/>    |
+| Vorschau (2.0) | `claude/christmas-generator-v2` (`PREVIEW_BRANCH` in `deploy.yml`) | <https://noe412.github.io/Christmas_Generator/v2/> |
 
 Ablauf, ausgelöst durch einen Push auf `main` **oder** eine grüne CI auf dem Vorschau-Branch:
 

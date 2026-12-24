@@ -27,10 +27,10 @@
 
 ## Versionen
 
-| Version                          | Stand               | Adresse                                            | Branch                         |
-| -------------------------------- | ------------------- | -------------------------------------------------- | ------------------------------ |
-| **2.0** – Cozy Winter Wonderland | Vorschau, in Arbeit | <https://noe412.github.io/Christmas_Generator/v2/> | `claude/gifted-wozniak-djv7qb` |
-| 1.1                              | stabil              | <https://noe412.github.io/Christmas_Generator/>    | `main`                         |
+| Version                          | Stand               | Adresse                                            | Branch                          |
+| -------------------------------- | ------------------- | -------------------------------------------------- | ------------------------------- |
+| **2.0** – Cozy Winter Wonderland | Vorschau, in Arbeit | <https://noe412.github.io/Christmas_Generator/v2/> | `claude/christmas-generator-v2` |
+| 1.1                              | stabil              | <https://noe412.github.io/Christmas_Generator/>    | `main`                          |
 
 Beide Adressen funktionieren auf jedem Gerät im Browser. Version 2.0 lässt sich außerdem als App installieren und offline nutzen (siehe [Benutzerhandbuch](docs/USER_GUIDE.md#als-app-installieren--offline-nutzen)). Änderungen am 2.0-Branch erscheinen nach grüner CI automatisch unter `/v2/`.
 
