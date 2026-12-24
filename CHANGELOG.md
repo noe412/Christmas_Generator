@@ -19,6 +19,7 @@ Alle relevanten Änderungen werden hier dokumentiert. Format nach [Keep a Change
 - Animationen-Schalter: folgt standardmäßig „Bewegung reduzieren“ des Systems, lässt sich überstimmen (gespeichert).
 - Der Schneemann jubelt bei jedem Gewinner: zwei Hüpfer, Arme hoch, Hut-Salto.
 - Drei neue Sounds mit nachgewiesener CC0-Lizenz (Freesound): Wintermusik, „Deck the Halls“ als Spieluhr, Weihnachtsglocken; Quellen in `docs/ASSETS.md`.
+- Zusätzlich auf Wunsch: Filmdialog-Clip „The Year Without A Santa Claus“ (Freesound, als CC0 markiert, Freigabe zweifelhaft – siehe `docs/ASSETS.md`).
 - Dichter Schneefall in drei Tiefenebenen vor dem Fenster, dezenter im Raum (Schnee-Schichten: hunderte Flocken bei minimaler Last); Schnee, der sich auf Bühne und Werkzeugleiste setzt.
 - Offline-App (PWA): Manifest, Icons, eigener Service Worker mit Precache, „Install“-Button und Offline-Anzeige.
 

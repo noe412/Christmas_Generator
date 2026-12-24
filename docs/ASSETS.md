@@ -16,7 +16,13 @@ Von Freesound bezogen (Vorhör-Fassung in 128 kbit/s), Stille am Anfang entfernt
 
 CC0 erlaubt jede Nutzung ohne Namensnennung; die Urheber sind hier trotzdem genannt.
 
-**Bewusst nicht übernommen:** <https://freesound.org/people/guidofm/sounds/717325/> („The Year Without A Santa Claus (1974)“). Der Sound ist als Filmdialog verschlagwortet und stammt damit aus einem urheberrechtlich geschützten Film; die CC0-Angabe des Hochladers kann diese Rechte nicht freigeben.
+### Mit Vorbehalt (auf ausdrücklichen Wunsch des Maintainers)
+
+| Datei                                 | Dauer  | Titel / Urheber                                                  | Quelle                                                | Lizenz                                      |
+| ------------------------------------- | ------ | ---------------------------------------------------------------- | ----------------------------------------------------- | ------------------------------------------- |
+| `sounds/year-without-santa-claus.mp3` | 15,0 s | „The Year Without A Santa Claus (1974)“, hochgeladen von guidofm | <https://freesound.org/people/guidofm/sounds/717325/> | als CC0 markiert – **Freigabe zweifelhaft** |
+
+Der Clip ist auf Freesound als Filmdialog verschlagwortet und stammt damit vermutlich aus dem gleichnamigen Fernsehfilm von 1974. Die Rechte daran liegen beim Rechteinhaber des Films, nicht beim Hochlader; dessen CC0-Angabe kann sie nicht freigeben. Für eine öffentliche oder kommerzielle Nutzung sollte die Datei entfernt werden (Datei löschen genügt, die App lädt Sounds automatisch).
 
 ## Ältere Sounds (Herkunft nicht dokumentiert)
 
