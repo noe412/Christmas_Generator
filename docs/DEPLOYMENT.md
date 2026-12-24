@@ -38,18 +38,7 @@ Der Auslöser für den Vorschau-Branch ist `workflow_run`. Diese Läufe starten 
 
 ### Umstieg auf Version 2.0
 
-<<<<<<< HEAD
 Soll 2.0 die Hauptversion werden: den Vorschau-Branch per Pull Request nach `main` mergen. Danach liefert die Hauptadresse 2.0 aus. Wird der Vorschau-Branch anschließend gelöscht, entfällt `/v2/` beim nächsten Deploy automatisch.
-=======
-Der Workflow veröffentlicht neben der stabilen Version aus `main` auch die Vorschau-Version aus dem Branch `claude/christmas-generator-v2` (einstellbar über `PREVIEW_BRANCH` in `deploy.yml`):
-
-| Version         | Adresse                                          |
-| --------------- | ------------------------------------------------ |
-| Stabil (`main`) | https://noe412.github.io/Christmas_Generator/    |
-| Vorschau        | https://noe412.github.io/Christmas_Generator/v2/ |
-
-Ein Push auf `main` oder eine grüne CI auf dem Vorschau-Branch baut und veröffentlicht beide. Existiert der Vorschau-Branch nicht (mehr), wird nur die stabile Version veröffentlicht.
->>>>>>> origin/main
 
 ## Andere Hosts (Netlify, Nginx, S3, Azure Static Web Apps …)
 
