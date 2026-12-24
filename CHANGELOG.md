@@ -18,6 +18,7 @@ Alle relevanten Änderungen werden hier dokumentiert. Format nach [Keep a Change
 - Schnee abschütteln: Klick auf den Schnee von Bühne oder Werkzeugleiste – Karte wackelt, Schnee fällt herunter und wächst langsam nach.
 - Animationen-Schalter: folgt standardmäßig „Bewegung reduzieren“ des Systems, lässt sich überstimmen (gespeichert).
 - Der Schneemann jubelt bei jedem Gewinner: zwei Hüpfer, Arme hoch, Hut-Salto.
+- Drei neue Sounds mit nachgewiesener CC0-Lizenz (Freesound): Wintermusik, „Deck the Halls“ als Spieluhr, Weihnachtsglocken; Quellen in `docs/ASSETS.md`.
 - Dichter Schneefall in drei Tiefenebenen vor dem Fenster, dezenter im Raum (Schnee-Schichten: hunderte Flocken bei minimaler Last); Schnee, der sich auf Bühne und Werkzeugleiste setzt.
 - Offline-App (PWA): Manifest, Icons, eigener Service Worker mit Precache, „Install“-Button und Offline-Anzeige.
 

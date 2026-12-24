@@ -4,13 +4,26 @@ Der **Quellcode** steht unter der [MIT-Lizenz](../LICENSE). Das gilt seit Versio
 
 Für die Sounds in `src/assets/sounds/` gilt Folgendes:
 
-## Status
+## Sounds mit nachgewiesener Lizenz
 
-Laut Maintainer wurden alle Sounds aus **lizenzfreien Quellen** bezogen. Die konkreten Quellen wurden zum Zeitpunkt der Aufnahme ins Repository (2025-11-06) **nicht dokumentiert**. Die Dateien enthalten keine Metadaten (ID3-Tags, EXIF) mit Herkunfts- oder Lizenzangaben.
+Von Freesound bezogen (Vorhör-Fassung in 128 kbit/s), Stille am Anfang entfernt, auf 15 s gekürzt mit Ausblendung, Lautheit auf −17 LUFS angeglichen. Lizenz geprüft am 2026-12-24.
+
+| Datei                                 | Dauer  | Titel / Urheber                           | Quelle                                                    | Lizenz                                                        |
+| ------------------------------------- | ------ | ----------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------------- |
+| `sounds/winter-music.mp3`             | 15,0 s | „Skibka - Winter Music 3“ von SkibkaMusic | <https://freesound.org/people/SkibkaMusic/sounds/477591/> | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `sounds/deck-the-halls-music-box.mp3` | 15,0 s | „Deck The Halls Musicbox“ von csnmedia    | <https://freesound.org/people/csnmedia/sounds/663270/>    | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `sounds/christmas-bells.mp3`          | 5,9 s  | „Christmas Bells 1“ von Cloud-10          | <https://freesound.org/people/Cloud-10/sounds/536251/>    | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+
+CC0 erlaubt jede Nutzung ohne Namensnennung; die Urheber sind hier trotzdem genannt.
+
+**Bewusst nicht übernommen:** <https://freesound.org/people/guidofm/sounds/717325/> („The Year Without A Santa Claus (1974)“). Der Sound ist als Filmdialog verschlagwortet und stammt damit aus einem urheberrechtlich geschützten Film; die CC0-Angabe des Hochladers kann diese Rechte nicht freigeben.
+
+## Ältere Sounds (Herkunft nicht dokumentiert)
+
+Laut Maintainer wurden alle diese Sounds aus **lizenzfreien Quellen** bezogen. Die konkreten Quellen wurden zum Zeitpunkt der Aufnahme ins Repository (2025-11-06) **nicht dokumentiert**. Die Dateien enthalten keine Metadaten (ID3-Tags, EXIF) mit Herkunfts- oder Lizenzangaben.
 
 | Datei                       | Typ   | Dauer / Größe | Quelle        | Lizenz                         |
 | --------------------------- | ----- | ------------- | ------------- | ------------------------------ |
-| `christmas-background.jpg`  | Bild  | 1920×1080     | nicht erfasst | lizenzfrei (Angabe Maintainer) |
 | `sounds/bells.mp3`          | Audio | 5,7 s         | nicht erfasst | lizenzfrei (Angabe Maintainer) |
 | `sounds/deck-the-halls.mp3` | Audio | 8,0 s         | nicht erfasst | lizenzfrei (Angabe Maintainer) |
 | `sounds/ho-ho-ho-1.mp3`     | Audio | 4,3 s         | nicht erfasst | lizenzfrei (Angabe Maintainer) |
