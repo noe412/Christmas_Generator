@@ -17,12 +17,22 @@
 
 <p align="center">
   <a href="https://noe412.github.io/Christmas_Generator/"><b>▶ Live-Demo</b></a> ·
+  <a href="https://noe412.github.io/Christmas_Generator/v2/"><b>✨ Vorschau Version 2.0</b></a> ·
   <a href="docs/USER_GUIDE.md">Benutzerhandbuch</a> ·
   <a href="docs/ARCHITECTURE.md">Architektur</a> ·
   <a href="docs/DEPLOYMENT.md">Deployment</a>
 </p>
 
 ---
+
+## Versionen
+
+| Version                          | Stand    | Adresse                                            | Branch                                                                                                            |
+| -------------------------------- | -------- | -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| 1.1 (diese README)               | stabil   | <https://noe412.github.io/Christmas_Generator/>    | `main`                                                                                                            |
+| **2.0** – Cozy Winter Wonderland | Vorschau | <https://noe412.github.io/Christmas_Generator/v2/> | [`claude/gifted-wozniak-djv7qb`](https://github.com/noe412/Christmas_Generator/tree/claude/gifted-wozniak-djv7qb) |
+
+Version 2.0 bringt ein komplett neues Design (animierter Kamin, Weihnachtsbaum, Panoramafenster mit Weihnachtsmann), eine Offline-App und Runden. Dokumentation und Changelog dazu liegen im 2.0-Branch.
 
 ## Screenshots
 
