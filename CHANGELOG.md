@@ -23,6 +23,7 @@ Vorschau unter <https://noe412.github.io/Christmas_Generator/v2/>; die stabile V
 ### Geändert
 
 - Präsentationsmodus ohne Skalierungs-Hack: kompakte Bühne unten, das Fenster bleibt sichtbar, Steuerung oben rechts.
+- Für Tablets und Fernseher optimiert: Die Höhen passen sich der Bildschirmhöhe an (iPad im Querformat, auch mit Safari-Leiste, ohne Scrollen); Fotos in der Slideshow werden vollständig statt beschnitten gezeigt; Vollbild auch auf älteren iPadOS-Versionen.
 - Design-Tokens nativ in Tailwind 4 (`@theme`); `tailwind.config.ts` entfällt.
 - Abhängigkeiten: React 19, lucide-react 1.x, ESLint 10 und aktuelle Minor-/Patch-Versionen.
 - Animationen laufen überwiegend auf der Grafikkarte (Ebenen statt Neuzeichnen, Schnee als Kachel-Schichten); gemessen rund ⅔ weniger Arbeit im Hauptthread als im ersten Entwurf.

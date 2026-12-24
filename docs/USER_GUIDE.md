@@ -94,6 +94,18 @@ Der Generator ist eine Progressive Web App. Nach dem ersten Besuch liegen alle D
 - Ohne Verbindung zeigt die Werkzeugleiste **Offline** – alles funktioniert weiter.
 - Updates werden beim nächsten Start mit Internet automatisch geladen.
 
+## Vom iPad auf den Fernseher
+
+So wirkt das Bild auf dem Fernseher am besten:
+
+1. **Als App starten:** In Safari einmal Teilen → „Zum Home-Bildschirm“ und den Generator dann über das neue Symbol öffnen. So fallen Adress- und Tableiste weg, und der ganze Bildschirm gehört der Szene.
+2. **Querformat:** Das iPad quer halten und die Ausrichtungssperre im Kontrollzentrum aktivieren, damit sich nichts versehentlich dreht.
+3. **Übertragen:** Kontrollzentrum → „Bildschirmsynchronisierung“ → Apple TV bzw. AirPlay-fähigen Fernseher wählen. Der Ton läuft mit.
+4. **Präsentieren:** Namen eintragen, dann **Present** antippen. Die Bühne sitzt unten, das Fenster mit Weihnachtsmann und Schneemann bleibt oben sichtbar.
+5. Damit das iPad während der Feier nicht in den Ruhezustand geht: Einstellungen → Anzeige & Helligkeit → Automatische Sperre → „Nie“ (danach zurückstellen).
+
+Die Darstellung passt sich der Bildschirmhöhe an. Auch mit eingeblendeter Safari-Leiste und auf dem iPad mini passen Überschrift, Bühne, Start-Button und Werkzeugleiste ohne Scrollen ins Bild. Fotos werden immer vollständig gezeigt, auch im Hochformat; freie Flächen füllt eine unscharfe Kopie desselben Fotos.
+
 ## Tastenkürzel
 
 | Taste             | Aktion                                                 |

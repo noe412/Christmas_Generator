@@ -87,20 +87,20 @@ export function ChristmasGiftGenerator() {
 
       <main
         className={cn(
-          "relative z-10 mx-auto flex w-full flex-1 flex-col items-center gap-6 px-4 sm:gap-8 sm:px-6",
+          "relative z-10 mx-auto flex w-full flex-1 flex-col items-center gap-6 px-4 sm:gap-8 sm:px-6 short:gap-4 sm:short:gap-5",
           // Presenting: stage anchored low so the window stays visible above it.
           isPresenting
             ? "max-w-4xl justify-end pt-16 pb-[5vh]"
-            : "max-w-2xl justify-center pt-16 pb-32 sm:pt-20 sm:pb-48",
+            : "max-w-2xl justify-center pt-16 pb-32 sm:pt-20 sm:pb-48 sm:short:pt-12 sm:short:pb-28",
         )}
       >
         {!isPresenting && (
           <header className="animate-fade-up text-center">
-            <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-4 py-1.5 text-xs font-medium tracking-[0.2em] text-snow/75 uppercase backdrop-blur">
+            <p className="mb-4 inline-flex items-center gap-2 rounded-full short:mb-2 border border-white/10 bg-white/[0.06] px-4 py-1.5 text-xs font-medium tracking-[0.2em] text-snow/75 uppercase backdrop-blur">
               <Snowflake className="size-3.5 text-ember-300" aria-hidden="true" />
               Christmas Gift Draw
             </p>
-            <h1 className="font-display text-4xl leading-[1.05] font-semibold tracking-tight text-balance drop-shadow-[0_2px_20px_oklch(0.14_0.03_265_/_0.9)] sm:text-6xl">
+            <h1 className="font-display text-4xl leading-[1.05] font-semibold tracking-tight text-balance drop-shadow-[0_2px_20px_oklch(0.14_0.03_265_/_0.9)] sm:text-6xl sm:short:text-5xl">
               Who is <span className="text-gold">Santa’s helper</span> this year?
             </h1>
           </header>

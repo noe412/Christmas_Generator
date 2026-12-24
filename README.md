@@ -55,7 +55,7 @@ Beide Adressen funktionieren auf jedem Gerät im Browser. Version 2.0 lässt sic
 - 🎉 **Großer Auftritt** – Namens-Shuffle mit Fortschrittsbalken, goldener Gewinnername und Konfetti.
 - 💾 **Persistenz & Austausch** – Teilnehmer, Runde und Ton-Einstellung bleiben lokal gespeichert; Import/Export als JSON.
 - 🖼️ **Slideshow** – eigene Fotos laufen hinter der Auslosung.
-- 🖥️ **Präsentationsmodus** – Vollbild mit großer Bühne und kompakter Steuerung.
+- 🖥️ **Präsentationsmodus** – Vollbild mit großer Bühne und kompakter Steuerung; für iPad und Übertragung auf den Fernseher optimiert (siehe [Anleitung](docs/USER_GUIDE.md#vom-ipad-auf-den-fernseher)).
 - 🎵 **Jingles** – zufällig einer von 17 Weihnachtssounds, per Klick stummschaltbar.
 - ⌨️ **Tastatursteuerung** – Start mit `Enter` / `Leertaste`.
 - ♿ **Barrierearm** – fokussierbare Schublade (Radix Dialog), Live-Regionen, `prefers-reduced-motion`.

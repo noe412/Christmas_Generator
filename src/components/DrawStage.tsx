@@ -40,22 +40,28 @@ export function DrawStage(props: DrawStageProps) {
         aria-label="Draw"
         className={cn(
           "glass relative isolate flex w-full bg-night-950/70 items-center justify-center overflow-hidden rounded-[var(--radius-card)] text-center",
-          presentation ? "min-h-[38vh]" : "min-h-[19rem] sm:min-h-[26rem]",
+          presentation ? "min-h-[38vh]" : "min-h-[19rem] sm:min-h-[clamp(13rem,calc(100dvh_-_29rem),26rem)]",
         )}
       >
         {hasSlides && (
           <div className="absolute inset-0 -z-10" aria-roledescription="carousel" aria-label="Slideshow">
             {slides.map((slide, i) => (
-              <img
+              // Whole photo stays visible (contain) at any aspect ratio; a blurred copy fills the edges.
+              <div
                 key={slide.id}
-                src={slide.url}
-                alt=""
                 aria-hidden={i !== slideIndex}
                 className={cn(
-                  "absolute inset-0 h-full w-full object-cover transition-opacity duration-1000",
+                  "absolute inset-0 transition-opacity duration-1000",
                   i === slideIndex ? "opacity-100" : "opacity-0",
                 )}
-              />
+              >
+                <img
+                  src={slide.url}
+                  alt=""
+                  className="absolute inset-0 h-full w-full scale-110 object-cover blur-2xl brightness-75"
+                />
+                <img src={slide.url} alt="" className="absolute inset-0 h-full w-full object-contain" />
+              </div>
             ))}
             <div className="absolute inset-0 bg-linear-to-t from-night-950/90 via-night-950/45 to-night-950/30" />
           </div>
@@ -92,7 +98,7 @@ export function DrawStage(props: DrawStageProps) {
           </>
         )}
 
-        <div className="relative px-6 py-12 sm:px-12" aria-live="polite" aria-atomic="true">
+        <div className="relative px-6 py-12 sm:px-12 short:py-6" aria-live="polite" aria-atomic="true">
           {phase === "spinning" ? (
             <div>
               <p className="mb-5 text-xs font-semibold tracking-[0.3em] text-ember-300/90 uppercase">
@@ -102,7 +108,7 @@ export function DrawStage(props: DrawStageProps) {
                 key={displayName}
                 className={cn(
                   "animate-pop font-display font-semibold text-snow [animation-duration:0.18s]",
-                  presentation ? "text-7xl sm:text-8xl" : "text-5xl sm:text-7xl",
+                  presentation ? "text-7xl sm:text-8xl short:sm:text-7xl" : "text-5xl sm:text-7xl short:sm:text-6xl",
                 )}
               >
                 {displayName}
@@ -124,7 +130,7 @@ export function DrawStage(props: DrawStageProps) {
               <p
                 className={cn(
                   "animate-pop font-display font-bold drop-shadow-[0_4px_30px_oklch(0.74_0.17_55_/_0.45)]",
-                  presentation ? "text-7xl sm:text-9xl" : "text-6xl sm:text-8xl",
+                  presentation ? "text-7xl sm:text-9xl short:sm:text-8xl" : "text-6xl sm:text-8xl short:sm:text-7xl",
                 )}
               >
                 <span className="text-gold animate-shimmer">{winner}</span>
@@ -144,7 +150,7 @@ export function DrawStage(props: DrawStageProps) {
             </div>
           ) : (
             <div className="animate-fade-up">
-              <div className="mx-auto mb-6 grid size-20 place-items-center rounded-full bg-linear-to-b from-ember-300/25 to-cranberry-500/20 ring-1 ring-ember-300/30">
+              <div className="mx-auto mb-6 grid size-20 place-items-center rounded-full short:mb-3 short:size-14 bg-linear-to-b from-ember-300/25 to-cranberry-500/20 ring-1 ring-ember-300/30">
                 <Gift className="size-9 text-ember-300" aria-hidden="true" />
               </div>
               <p className="font-display text-3xl font-semibold sm:text-4xl">

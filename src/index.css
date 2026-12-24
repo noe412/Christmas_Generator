@@ -202,6 +202,9 @@
  * Reduced motion is driven by <html data-motion="reduced">, set from the OS preference
  * or the in-app "Animations" switch (see useMotionPreference).
  */
+/* Short screens (iPad in landscape, Safari with toolbars, TV mirroring): tighter vertical rhythm. */
+@custom-variant short (@media (max-height: 1000px));
+
 @custom-variant motion-reduce (&:where([data-motion="reduced"], [data-motion="reduced"] *));
 
 :root[data-motion="reduced"] *,
