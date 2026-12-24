@@ -30,7 +30,7 @@ Der Workflow [`deploy.yml`](../.github/workflows/deploy.yml) läuft bei jedem Pu
 
 ### Zwei Versionen parallel
 
-Der Workflow veröffentlicht neben der stabilen Version aus `main` auch die Vorschau-Version aus dem Branch `claude/gifted-wozniak-djv7qb` (einstellbar über `PREVIEW_BRANCH` in `deploy.yml`):
+Der Workflow veröffentlicht neben der stabilen Version aus `main` auch die Vorschau-Version aus dem Branch `claude/christmas-generator-v2` (einstellbar über `PREVIEW_BRANCH` in `deploy.yml`):
 
 | Version         | Adresse                                          |
 | --------------- | ------------------------------------------------ |
