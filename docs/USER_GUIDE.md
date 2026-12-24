@@ -2,13 +2,22 @@
 
 ![Ablauf](assets/user-flow.svg)
 
+## App öffnen
+
+| Version               | Adresse                                            |
+| --------------------- | -------------------------------------------------- |
+| **2.0** (neuer Look)  | <https://noe412.github.io/Christmas_Generator/v2/> |
+| 1.1 (bisheriger Look) | <https://noe412.github.io/Christmas_Generator/>    |
+
+Beide laufen in jedem aktuellen Browser auf Handy, Tablet, Rechner oder Smart-TV. Dieses Handbuch beschreibt Version 2.0.
+
 ## Überblick
 
 Die Oberfläche besteht aus drei Bereichen:
 
 - **Bühne** in der Mitte – zeigt Status, Auslosung und Gewinner (optional mit Foto-Slideshow im Hintergrund).
 - **Start-Button** darunter – „Start the draw“, nach dem ersten Gewinner „Draw the next helper“.
-- **Werkzeugleiste** unten – **Names**, **Photos**, Ton an/aus und **Present**.
+- **Werkzeugleiste** unten – **Names**, **Photos**, ✨ Animationen, 🔊 Ton und **Present**. Wo der Browser es anbietet, erscheint zusätzlich **Install**; ohne Internet zeigt sie **Offline**.
 
 Die Einstellungen öffnen sich als Schublade von rechts und schließen mit `Esc`, dem ✕ oder einem Klick daneben.
 
@@ -43,13 +52,13 @@ Unterstützte Formate:
 ## 3. Präsentationsmodus (optional)
 
 - **Present** schaltet in den Vollbildmodus: Überschrift und Werkzeugleiste treten zurück, Bühne und Gewinnername werden größer – ideal für Beamer und TV.
-- Ton und **Exit** bleiben oben rechts erreichbar; alternativ mit **Esc** beenden.
+- ✨ Animationen, 🔊 Ton und **Exit** bleiben oben rechts erreichbar; alternativ mit **Esc** beenden.
 
 ## 4. Auslosung starten
 
 - **Start the draw** klicken oder **Enter** / **Leertaste** drücken (solange die Schublade geschlossen ist).
 - Die Namen werden ca. 6 Sekunden gemischt; ein Fortschrittsbalken zeigt die verbleibende Zeit. Ist der Ton an, spielt ein zufälliger Jingle.
-- Der Gewinner erscheint mit Konfetti und wechselt in die Liste **Already drawn** – so kommt jede Person pro Runde genau einmal dran.
+- Der Gewinner erscheint mit Konfetti, der Schneemann im Fenster jubelt, und der Name wechselt in die Liste **Already drawn** – so kommt jede Person pro Runde genau einmal dran.
 
 ## 5. Neue Runde
 
@@ -87,11 +96,11 @@ Der Generator ist eine Progressive Web App. Nach dem ersten Besuch liegen alle D
 
 ## Tastenkürzel
 
-| Taste             | Aktion                        |
-| ----------------- | ----------------------------- |
-| `Enter` / `Space` | Auslosung starten             |
-| `Enter` im Feld   | Namen hinzufügen              |
-| `Esc`             | Vollbild/Präsentation beenden |
+| Taste             | Aktion                                                 |
+| ----------------- | ------------------------------------------------------ |
+| `Enter` / `Space` | Auslosung starten                                      |
+| `Enter` im Feld   | Namen hinzufügen                                       |
+| `Esc`             | Schublade schließen bzw. Vollbild/Präsentation beenden |
 
 ## Fairness
 

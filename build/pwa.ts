@@ -7,7 +7,7 @@ import type { Plugin } from "vite";
 const EXCLUDE = new Set(["sw.js", "404.html", ".nojekyll"]);
 
 /** Lists files in a directory recursively, as forward-slash paths relative to it. */
-export function listFiles(dir: string, base = dir): string[] {
+function listFiles(dir: string, base = dir): string[] {
   return readdirSync(dir).flatMap((name) => {
     const full = path.join(dir, name);
     return statSync(full).isDirectory() ? listFiles(full, base) : [path.relative(base, full).split(path.sep).join("/")];

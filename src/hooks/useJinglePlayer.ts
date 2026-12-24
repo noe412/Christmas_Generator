@@ -7,7 +7,7 @@ const soundModules = import.meta.glob("@/assets/sounds/*.mp3", {
   import: "default",
 }) as Record<string, string>;
 
-export const JINGLES: readonly string[] = Object.values(soundModules);
+const JINGLES: readonly string[] = Object.values(soundModules);
 
 /** Plays a random jingle; a single shared audio element is reused and released on unmount. */
 export function useJinglePlayer(tracks: readonly string[] = JINGLES) {

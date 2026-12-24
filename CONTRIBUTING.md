@@ -12,7 +12,9 @@ npm run dev        # http://localhost:8080
 
 ## Workflow
 
-1. Branch von `main` erstellen: `feat/<thema>`, `fix/<thema>` oder `docs/<thema>`.
+1. Branch wählen:
+   - **Version 2.0** wird auf `claude/gifted-wozniak-djv7qb` entwickelt; jede grüne CI dort erscheint automatisch unter <https://noe412.github.io/Christmas_Generator/v2/>.
+   - Änderungen an der stabilen Version 1.1 als eigener Branch von `main`: `feat/<thema>`, `fix/<thema>` oder `docs/<thema>`.
 2. Änderungen inkl. Tests umsetzen.
 3. Lokal die komplette Pipeline ausführen: `npm run ci`.
 4. Pull Request mit ausgefülltem Template öffnen.

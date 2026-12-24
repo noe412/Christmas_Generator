@@ -2,43 +2,34 @@
 
 Alle relevanten Änderungen werden hier dokumentiert. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
-## [2.0.0] – 2026-11-19
+## [Unreleased] – 2.0.0
+
+Vorschau unter <https://noe412.github.io/Christmas_Generator/v2/>; die stabile Version 1.1 bleibt unter <https://noe412.github.io/Christmas_Generator/>.
 
 ### Hinzugefügt
 
-- **Cozy Winter Wonderland**: neues Design mit animiertem Kamin (Flammen, Glut, Kerzen, Strümpfe), geschmücktem Weihnachtsbaum (Stern, Lichterkette, Kugeln, Geschenke), verschneitem Fenster und Lichterkette – vollständig als eigene SVG/CSS-Illustration.
-- Moderne Oberfläche: Milchglas-Bühne, schwebende Werkzeugleiste, Einstellungs-Schublade mit Tabs (Radix Dialog), Fortschrittsbalken beim Mischen, goldener Gewinnername mit Konfetti.
-- Runden: Liste „Already drawn“ und „New round“; Gezogene werden gespeichert.
-- Ton an/aus (gespeichert).
-- Schriften Fraunces und Inter (selbst gehostet).
-- Großes Panoramafenster mit Vorhängen, Polarlicht, Sternschnuppen, Bergen, Tannenwald, Hütte mit Rauch und Schneefall.
+- **Cozy Winter Wonderland** – neues Design als eigene SVG/CSS-Illustration: animierter Kamin (Flammen, Glut, Kerzen, Strümpfe), geschmückter Weihnachtsbaum auf Baumdecke mit Geschenken, Lichterkette und ein großes Panoramafenster mit Vorhängen, Polarlicht, Sternschnuppen, Bergen, Tannenwald und Hütte mit rauchendem Schornstein.
 - Weihnachtsmann mit Rentierschlitten, der regelmäßig vorbeifliegt.
-- Winkender Schneemann auf einer Schneewehe im Fenster.
+- Schneemann im Fenster, der winkt und bei jedem Gewinner jubelt (Hüpfer, Arme hoch, Hut-Salto).
+- Dichter Schneefall in drei Tiefenebenen vor dem Fenster, dezenter im Raum; Schnee liegt auf Bühne und Werkzeugleiste und lässt sich per Klick abschütteln.
 - Schneepflug: Am unteren Bildschirmrand wächst eine Schneewehe, die ein Räumwagen regelmäßig wegschiebt.
-- Schnee abschütteln: Klick auf den Schnee von Bühne oder Werkzeugleiste – Karte wackelt, Schnee fällt herunter und wächst langsam nach.
-- Animationen-Schalter: folgt standardmäßig „Bewegung reduzieren“ des Systems, lässt sich überstimmen (gespeichert).
-- Der Schneemann jubelt bei jedem Gewinner: zwei Hüpfer, Arme hoch, Hut-Salto.
-- Drei neue Sounds mit nachgewiesener CC0-Lizenz (Freesound): Wintermusik, „Deck the Halls“ als Spieluhr, Weihnachtsglocken; Quellen in `docs/ASSETS.md`.
-- Zusätzlich auf Wunsch: Filmdialog-Clip „The Year Without A Santa Claus“ (Freesound, als CC0 markiert, Freigabe zweifelhaft – siehe `docs/ASSETS.md`).
-- Dichter Schneefall in drei Tiefenebenen vor dem Fenster, dezenter im Raum (Schnee-Schichten: hunderte Flocken bei minimaler Last); Schnee, der sich auf Bühne und Werkzeugleiste setzt.
-- Offline-App (PWA): Manifest, Icons, eigener Service Worker mit Precache, „Install“-Button und Offline-Anzeige.
+- Moderne Oberfläche: Milchglas-Bühne, schwebende Werkzeugleiste, Einstellungs-Schublade mit Tabs, Fortschrittsbalken beim Mischen, goldener Gewinnername mit Konfetti.
+- Runden: Liste „Already drawn“ und „New round“; Gezogene werden gespeichert.
+- Schalter für Ton und Animationen (beide gespeichert); Animationen folgen standardmäßig „Bewegung reduzieren“ des Systems.
+- Offline-App (PWA): installierbar, nach dem ersten Besuch ohne Internet nutzbar; „Install“-Button und Offline-Anzeige.
+- Vier neue Sounds von Freesound (insgesamt 13); Quellen und Lizenzen in `docs/ASSETS.md`. Einer davon ist ein Filmdialog-Clip mit zweifelhafter Freigabe, siehe dort.
+- Schriften Fraunces und Inter (selbst gehostet).
 
 ### Geändert
 
-- Design-Tokens nativ in Tailwind 4 (`@theme`), `tailwind.config.ts` entfällt.
-- Präsentationsmodus ohne Skalierungs-Hack: responsive Bühne, kompakte Steuerung oben rechts.
+- Präsentationsmodus ohne Skalierungs-Hack: kompakte Bühne unten, das Fenster bleibt sichtbar, Steuerung oben rechts.
+- Design-Tokens nativ in Tailwind 4 (`@theme`); `tailwind.config.ts` entfällt.
+- Abhängigkeiten: React 19, lucide-react 1.x, ESLint 10 und aktuelle Minor-/Patch-Versionen.
+- Animationen laufen überwiegend auf der Grafikkarte (Ebenen statt Neuzeichnen, Schnee als Kachel-Schichten); gemessen rund ⅔ weniger Arbeit im Hauptthread als im ersten Entwurf.
 
 ### Entfernt
 
-- Hintergrundfoto (durch Code-Illustration ersetzt), alte Schriften, `FitToViewport`, `AppHeader`, `Snowfall`, `Card`.
-
-### Behoben
-
-- Flüssigere Animationen: Das Panoramafenster ist in statische Grafik-Ebenen und bewegte, von der Grafikkarte verschobene Ebenen aufgeteilt (Schnee, Polarlicht, Sternschnuppe, Weihnachtsmann); Lichter funkeln gruppenweise statt einzeln, keine Filter pro Bild mehr, schwächerer Glas-Weichzeichner. Gemessen ≈ 40 % weniger Arbeit im Hauptthread.
-- Schneepflug und geräumter Schnee laufen bei jeder Bildschirmbreite (auch im Vollbild) exakt synchron. Zwischen den Fahrten ist der Räumwagen vollständig verborgen (kein Scheinwerfer mehr in der Ecke).
-- Präsentationsmodus: Die Bühne sitzt unten und ist kompakter, das Fenster bleibt sichtbar; das Fenster wächst mit der Bildschirmhöhe statt bei 1180 px zu enden.
-- Der Weihnachtsbaum steht auf dem Boden (längerer Stamm, Baumdecke, Bodenschatten); die Geschenke liegen mit Schatten vor statt hinter dem Baum.
-- Leertaste nach Klick auf „Present“ beendete den Präsentationsmodus, statt die Auslosung zu starten.
+- Hintergrundfoto (durch die Code-Illustration ersetzt), alte Schriften und nicht mehr benötigte Komponenten (`FitToViewport`, `AppHeader`, `Card`).
 
 ## [1.1.0] – 2026-11-18
 

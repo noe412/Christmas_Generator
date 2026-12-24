@@ -11,21 +11,13 @@
 
   --color-night-950: oklch(0.14 0.03 265);
   --color-night-900: oklch(0.18 0.035 265);
-  --color-night-800: oklch(0.24 0.04 265);
-  --color-night-700: oklch(0.32 0.045 265);
 
   --color-ember-300: oklch(0.88 0.12 80);
   --color-ember-400: oklch(0.82 0.15 70);
-  --color-ember-500: oklch(0.74 0.17 55);
-  --color-ember-600: oklch(0.64 0.19 40);
 
   --color-cranberry-400: oklch(0.68 0.19 18);
   --color-cranberry-500: oklch(0.6 0.2 20);
   --color-cranberry-600: oklch(0.52 0.19 22);
-
-  --color-pine-400: oklch(0.62 0.12 160);
-  --color-pine-500: oklch(0.5 0.11 160);
-  --color-pine-700: oklch(0.33 0.07 165);
 
   --color-snow: oklch(0.98 0.01 250);
   --color-cream: oklch(0.96 0.025 80);
@@ -240,9 +232,6 @@
 }
 
 /* ---- Panorama window: own scene animations ---- */
-.animate-sleigh-bob {
-  animation: sleigh-bob 1.4s ease-in-out infinite;
-}
 @keyframes sleigh-bob {
   0%,
   100% {
@@ -575,26 +564,6 @@
     transform: translate(140cqw, 6.2cqh) scale(0.86);
   }
 }
-.pw-flake {
-  position: absolute;
-  top: -3%;
-  border-radius: 9999px;
-  background: #fff;
-  opacity: 0.9;
-  will-change: transform;
-  animation-name: pw-snow;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-}
-@keyframes pw-snow {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(2.5cqw, 108cqh, 0);
-  }
-}
-
 /* ---- Snowman cheers when a winner is drawn ---- */
 .animate-snowman-jump {
   animation: snowman-jump 2.4s ease-in-out both;

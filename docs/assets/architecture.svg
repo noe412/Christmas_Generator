@@ -30,7 +30,7 @@
   <rect class="hook" x="330" y="230" width="130" height="60" rx="8"/><text class="t" x="395" y="265" text-anchor="middle">useSlideshow</text>
   <rect class="hook" x="475" y="230" width="150" height="60" rx="8"/><text class="t" x="550" y="265" text-anchor="middle">useJinglePlayer</text>
   <rect class="hook" x="640" y="230" width="170" height="60" rx="8"/><text class="t" x="725" y="265" text-anchor="middle">usePresentationMode</text>
-  <rect class="hook" x="825" y="230" width="135" height="60" rx="8"/><text class="t" x="892" y="258" text-anchor="middle">useStartShortcut</text><text class="s" x="892" y="276" text-anchor="middle">+ useSoundPreference</text>
+  <rect class="hook" x="825" y="230" width="135" height="60" rx="8"/><text class="t" x="892" y="255" text-anchor="middle">Preferences &amp; PWA</text><text class="s" x="892" y="271" text-anchor="middle">sound · motion · snow shake</text><text class="s" x="892" y="284" text-anchor="middle">install · online · shortcut</text>
 
   <rect class="layer" x="20" y="350" width="600" height="120" rx="12"/>
   <text class="h" x="40" y="376">Pure logic · src/lib + src/config.ts</text>

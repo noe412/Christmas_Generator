@@ -16,13 +16,23 @@
 </p>
 
 <p align="center">
-  <a href="https://noe412.github.io/Christmas_Generator/"><b>▶ Live-Demo</b></a> ·
+  <a href="https://noe412.github.io/Christmas_Generator/v2/"><b>▶ Version 2.0 öffnen</b></a> ·
+  <a href="https://noe412.github.io/Christmas_Generator/">Version 1.1</a> ·
   <a href="docs/USER_GUIDE.md">Benutzerhandbuch</a> ·
   <a href="docs/ARCHITECTURE.md">Architektur</a> ·
   <a href="docs/DEPLOYMENT.md">Deployment</a>
 </p>
 
 ---
+
+## Versionen
+
+| Version                          | Stand               | Adresse                                            | Branch                         |
+| -------------------------------- | ------------------- | -------------------------------------------------- | ------------------------------ |
+| **2.0** – Cozy Winter Wonderland | Vorschau, in Arbeit | <https://noe412.github.io/Christmas_Generator/v2/> | `claude/gifted-wozniak-djv7qb` |
+| 1.1                              | stabil              | <https://noe412.github.io/Christmas_Generator/>    | `main`                         |
+
+Beide Adressen funktionieren auf jedem Gerät im Browser. Version 2.0 lässt sich außerdem als App installieren und offline nutzen (siehe [Benutzerhandbuch](docs/USER_GUIDE.md#als-app-installieren--offline-nutzen)). Änderungen am 2.0-Branch erscheinen nach grüner CI automatisch unter `/v2/`.
 
 ## Screenshots
 
@@ -46,7 +56,7 @@
 - 💾 **Persistenz & Austausch** – Teilnehmer, Runde und Ton-Einstellung bleiben lokal gespeichert; Import/Export als JSON.
 - 🖼️ **Slideshow** – eigene Fotos laufen hinter der Auslosung.
 - 🖥️ **Präsentationsmodus** – Vollbild mit großer Bühne und kompakter Steuerung.
-- 🎵 **Jingles** – zufälliger Weihnachtssound, per Klick stummschaltbar.
+- 🎵 **Jingles** – zufällig einer von 13 Weihnachtssounds, per Klick stummschaltbar.
 - ⌨️ **Tastatursteuerung** – Start mit `Enter` / `Leertaste`.
 - ♿ **Barrierearm** – fokussierbare Schublade (Radix Dialog), Live-Regionen, `prefers-reduced-motion`.
 - 🔒 **Privacy by Design** – strikte CSP, selbst gehostete Schriften, keine externen Requests.
@@ -84,11 +94,11 @@ Anschließend <http://localhost:8080> öffnen. Voraussetzung: Node.js 26 LTS (em
 
 | Bereich     | Technologie                                                   |
 | ----------- | ------------------------------------------------------------- |
-| Framework   | React 18 · TypeScript (strict)                                |
-| Build       | Vite 7 · SWC                                                  |
+| Framework   | React 19 · TypeScript (strict)                                |
+| Build       | Vite 7 · SWC · Node.js 26 LTS                                 |
 | Styling     | Tailwind CSS 4 · Radix Dialog/Slot · class-variance-authority |
 | Icons/Fonts | lucide-react · Fraunces & Inter (@fontsource, self-hosted)    |
-| Qualität    | Vitest · Testing Library · ESLint · Prettier · CodeQL         |
+| Qualität    | Vitest · Testing Library · ESLint 10 · Prettier · CodeQL      |
 | Delivery    | GitHub Actions · GitHub Pages · Dependabot                    |
 
 ## Architektur

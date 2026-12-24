@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { APP_CONFIG } from "@/config";
 import { readJson, writeJson } from "@/lib/storage";
 
-export type MotionPreference = "system" | "on" | "off";
+type MotionPreference = "system" | "on" | "off";
 
 const QUERY = "(prefers-reduced-motion: reduce)";
 
@@ -21,7 +21,7 @@ export function isMotionReduced(preference: MotionPreference, systemReduced: boo
 }
 
 /** Applies the motion mode to <html data-motion> (read by CSS). Safe to call before React mounts. */
-export function applyMotion(reduced: boolean) {
+function applyMotion(reduced: boolean) {
   document.documentElement.dataset.motion = reduced ? "reduced" : "full";
 }
 

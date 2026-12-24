@@ -4,7 +4,7 @@
 
 ## Überblick
 
-Der Christmas Gift Generator ist eine **statische Single-Page-Application** (React 18, TypeScript, Vite, Tailwind CSS). Es gibt kein Backend: Build-Artefakte werden auf GitHub Pages (oder jedem beliebigen Static Host) ausgeliefert.
+Der Christmas Gift Generator ist eine **statische Single-Page-Application** (React 19, TypeScript, Vite, Tailwind CSS 4). Es gibt kein Backend: Build-Artefakte werden auf GitHub Pages (oder jedem beliebigen Static Host) ausgeliefert.
 
 ## Schichten
 
@@ -30,6 +30,8 @@ src/
 │   ├── ChristmasGiftGenerator.tsx  # Composition Root: Szene, Bühne, Start-Button, Werkzeugleiste
 │   ├── DrawStage.tsx               # Milchglas-Bühne: Slideshow, Shuffle, Gewinner
 │   ├── Confetti.tsx                # Einmaliger Konfetti-Effekt
+│   ├── SnowCap.tsx                 # Schneehaube auf Bühne/Werkzeugleiste (abschüttelbar)
+│   ├── SnowSheets.tsx              # Gestapelte Schnee-Schichten (Fenster und Raum)
 │   ├── SetupSheet.tsx              # Schublade mit Tabs „Names“ / „Photos“
 │   ├── ParticipantsPanel.tsx       # Hut, bereits gezogen, Import/Export
 │   ├── SlideshowPanel.tsx          # Fotos hinzufügen/entfernen
@@ -49,10 +51,11 @@ src/
 │   ├── useInstallPrompt.ts     # „Install“-Button (beforeinstallprompt)
 │   └── useOnlineStatus.ts      # Offline-Anzeige
 └── lib/
-    ├── names.ts · random.ts · storage.ts · download.ts · seeded.ts · utils.ts
+    ├── names.ts · random.ts · storage.ts · download.ts · seeded.ts · snowSheet.ts · utils.ts
     └── registerServiceWorker.ts
 build/
-└── pwa.ts                      # Vite-Plugin: generiert den Service Worker (sw.js)
+├── pwa.ts                      # Vite-Plugin: generiert den Service Worker (sw.js)
+└── pwa.test.ts
 ```
 
 ## Auslosung (Zustandsautomat)
@@ -89,4 +92,4 @@ build/
 ## Qualitätssicherung
 
 - `npm run ci` = Prettier-Check → ESLint (0 Warnungen) → `tsc` strict → Vitest → Build.
-- GitHub Actions: CI für jeden PR, CodeQL wöchentlich, Dependabot für npm und Actions.
+- GitHub Actions: CI für jeden PR und für Pushes auf `main` und den 2.0-Branch, CodeQL wöchentlich, Dependabot für npm und Actions.

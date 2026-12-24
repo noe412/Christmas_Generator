@@ -29,7 +29,7 @@ Das Wohnzimmer ist vollständig in Code gezeichnet (kein Bild-Asset) und liegt i
 | -------------------- | ------------------------------------------------------------------------------------------------ |
 | `CozyRoom.tsx`       | Komposition: Wand, Boden, Teppich, Lichtstimmung, Vignette                                       |
 | `Fireplace.tsx`      | Kamin mit Flammen, Glut, Kerzen, Strümpfen                                                       |
-| `ChristmasTree.tsx`  | Baum mit Stern, Lichterkette, Kugeln, Geschenken                                                 |
+| `ChristmasTree.tsx`  | Baum mit Stern, Lichterkette, Kugeln, Baumdecke und Geschenken                                   |
 | `PanoramaWindow.tsx` | Panoramafenster in Ebenen: Himmel · Polarlicht/Santa · Landschaft · Schneemann · Schnee · Rahmen |
 | `SantaSleigh.tsx`    | Weihnachtsmann mit Rentierschlitten (Flugbahn in `index.css`)                                    |
 | `Snowfall.tsx`       | Schnee im Raum: zwei dezente Schnee-Schichten + einzelne große Flocken                           |
@@ -37,21 +37,23 @@ Das Wohnzimmer ist vollständig in Code gezeichnet (kein Bild-Asset) und liegt i
 | `SnowPlow.tsx`       | Schneewehe am unteren Rand + Räumwagen; gemeinsamer 48-s-Zyklus, Schaufel exakt an der Räumkante |
 | `StringLights.tsx`   | Lichterkette unter der Decke                                                                     |
 
+Schneemenge und -tempo: die Schichten-Listen `WINDOW_SNOW` (in `PanoramaWindow.tsx`) und `ROOM_SNOW` (in `Snowfall.tsx`) – je Schicht Kachelgröße, Flocken pro Kachel, Größe, Tempo und Deckkraft.
+
 Animationen (`flame`, `ember`, `twinkle`, `flicker` …) sind in `src/index.css` unter `@theme` definiert und werden angehalten, sobald `<html data-motion="reduced">` gesetzt ist – aus der System-Einstellung `prefers-reduced-motion` oder dem Animationen-Schalter (`useMotionPreference`). Die Tailwind-Variante `motion-reduce:` ist per `@custom-variant` in `index.css` auf dieses Attribut umgestellt.
 
 ## Farben & Schriften
 
-- Design-Tokens (OKLCH) in `src/index.css` unter `@theme`: `night-*` (Nachtblau), `ember-*` (Kamingold), `cranberry-*` (Hauptfarbe/Buttons), `pine-*`, `snow`, `cream`.
+- Design-Tokens (OKLCH) in `src/index.css` unter `@theme`: `night-*` (Nachtblau), `ember-*` (Kamingold), `cranberry-*` (Hauptfarbe/Buttons), `snow`, `cream`.
 - Schriften: **Fraunces** (Überschriften, `font-display`) und **Inter** (Text, `font-sans`), importiert in `src/main.tsx`.
 
 ## Offline-App (PWA)
 
-| Datei                              | Zweck                                                                |
-| ---------------------------------- | -------------------------------------------------------------------- |
-| `public/manifest.webmanifest`      | Name, Farben, Icons, Startseite                                      |
-| `public/icons/`                    | App-Icons (192/512, maskable, Apple Touch)                           |
-| `build/pwa.ts`                     | Build-Plugin: erzeugt `sw.js` mit Precache-Liste aller Build-Dateien |
-| `src/lib/registerServiceWorker.ts` | Registriert den Service Worker (nur Production-Build)                |
+| Datei                              | Zweck                                                                          |
+| ---------------------------------- | ------------------------------------------------------------------------------ |
+| `public/manifest.webmanifest`      | Name, Farben, Icons, Startseite                                                |
+| `public/icons/`                    | App-Icons (192/512, maskable, Apple Touch), erzeugt aus `docs/assets/logo.svg` |
+| `build/pwa.ts`                     | Build-Plugin: erzeugt `sw.js` mit Precache-Liste aller Build-Dateien           |
+| `src/lib/registerServiceWorker.ts` | Registriert den Service Worker (nur Production-Build)                          |
 
 Strategie: Seiten **network-first** (neue Releases sofort sichtbar, offline aus dem Cache), Assets **cache-first** (gehashte Dateinamen). Der Cache-Name enthält einen Hash über Dateinamen und Inhalte; alte Caches werden beim Aktivieren gelöscht.
 
@@ -64,5 +66,7 @@ Strategie: Seiten **network-first** (neue Releases sofort sichtbar, offline aus 
 ```bash
 BASE_PATH=/ npm run build
 ```
+
+Die Vorschau unter `/v2/` baut der Deploy-Workflow mit `BASE_PATH=/Christmas_Generator/v2/`.
 
 > Es werden keine Secrets oder API-Keys benötigt. Lege niemals `.env`-Dateien mit Zugangsdaten im Repository ab.
