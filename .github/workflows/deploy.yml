@@ -1,8 +1,19 @@
 name: Deploy to GitHub Pages
 
+# Publishes two versions side by side on one Pages site:
+#   /Christmas_Generator/     – stable version from `main`
+#   /Christmas_Generator/v2/  – preview version from PREVIEW_BRANCH (if it exists)
+# Runs on pushes to main, and after a green CI run on the preview branch.
+# `workflow_run` always executes this file from the default branch, so the
+# github-pages environment's branch protection is satisfied in both cases.
+
 on:
   push:
     branches: [main]
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [claude/gifted-wozniak-djv7qb]
   workflow_dispatch:
 
 permissions:
@@ -14,31 +25,74 @@ concurrency:
   group: pages
   cancel-in-progress: true
 
+env:
+  PREVIEW_BRANCH: claude/gifted-wozniak-djv7qb
+  PREVIEW_PATH: v2
+
 jobs:
   build:
+    # After a preview-branch CI run, only deploy if that run succeeded.
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v7
+      - name: Checkout stable (main)
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          path: stable
       - uses: actions/setup-node@v7
         with:
-          node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci
-      - name: Quality gate
+          node-version-file: stable/.nvmrc
+      - name: Build stable
+        working-directory: stable
         run: |
+          npm ci
           npm run lint
           npm run typecheck
           npm test
-      - run: npm run build
-      - name: Prepare Pages output
+          npm run build
+
+      - name: Check for preview branch
+        id: preview
         run: |
-          cp dist/index.html dist/404.html
-          touch dist/.nojekyll
-          test -f dist/index.html
+          if git ls-remote --exit-code --heads "https://github.com/${{ github.repository }}.git" "$PREVIEW_BRANCH" >/dev/null; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Preview branch $PREVIEW_BRANCH not found – publishing the stable version only."
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Checkout preview
+        if: steps.preview.outputs.exists == 'true'
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ env.PREVIEW_BRANCH }}
+          path: preview
+      - name: Build preview
+        if: steps.preview.outputs.exists == 'true'
+        working-directory: preview
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}/${{ env.PREVIEW_PATH }}/
+        run: |
+          npm ci
+          npm run build
+
+      - name: Assemble Pages output
+        run: |
+          mkdir site
+          cp -r stable/dist/. site/
+          if [ -d preview/dist ]; then
+            mkdir -p "site/$PREVIEW_PATH"
+            cp -r preview/dist/. "site/$PREVIEW_PATH/"
+            test -f "site/$PREVIEW_PATH/index.html"
+          fi
+          cp site/index.html site/404.html
+          touch site/.nojekyll
+          test -f site/index.html
+          find site -maxdepth 2 -name index.html
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: dist
+          path: site
 
   deploy:
     needs: build
