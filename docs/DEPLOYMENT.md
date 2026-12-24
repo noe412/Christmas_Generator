@@ -28,6 +28,17 @@ Der Workflow [`deploy.yml`](../.github/workflows/deploy.yml) läuft bei jedem Pu
 
 **Einmalige Einrichtung:** _Settings → Pages → Source: GitHub Actions_.
 
+### Zwei Versionen parallel
+
+Der Workflow veröffentlicht neben der stabilen Version aus `main` auch die Vorschau-Version aus dem Branch `claude/gifted-wozniak-djv7qb` (einstellbar über `PREVIEW_BRANCH` in `deploy.yml`):
+
+| Version         | Adresse                                          |
+| --------------- | ------------------------------------------------ |
+| Stabil (`main`) | https://noe412.github.io/Christmas_Generator/    |
+| Vorschau        | https://noe412.github.io/Christmas_Generator/v2/ |
+
+Ein Push auf `main` oder eine grüne CI auf dem Vorschau-Branch baut und veröffentlicht beide. Existiert der Vorschau-Branch nicht (mehr), wird nur die stabile Version veröffentlicht.
+
 ## Andere Hosts (Netlify, Nginx, S3, Azure Static Web Apps …)
 
 ```bash
