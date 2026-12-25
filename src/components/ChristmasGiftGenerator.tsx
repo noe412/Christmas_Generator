@@ -13,6 +13,10 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useDraw } from "@/hooks/useDraw";
+import { type GrummelAct, useGrummel } from "@/hooks/useGrummel";
+import { useGrummelPreference } from "@/hooks/useGrummelPreference";
+import { useGrummelSounds } from "@/hooks/useGrummelSounds";
+import { APP_CONFIG } from "@/config";
 import { useInstallPrompt } from "@/hooks/useInstallPrompt";
 import { useOnlineStatus } from "@/hooks/useOnlineStatus";
 import { useJinglePlayer } from "@/hooks/useJinglePlayer";
@@ -36,6 +40,8 @@ export function ChristmasGiftGenerator() {
   const [setupOpen, setSetupOpen] = useState(false);
   const [setupTab, setSetupTab] = useState<SetupTab>("names");
   const [wins, setWins] = useState(0);
+  const [spinning, setSpinning] = useState(false);
+  const [imposter, setImposter] = useState(false);
 
   const participants = useParticipants();
   const slideshow = useSlideshow();
@@ -46,18 +52,43 @@ export function ChristmasGiftGenerator() {
   const presentation = usePresentationMode();
   const installPrompt = useInstallPrompt();
   const online = useOnlineStatus();
+  const grummelPref = useGrummelPreference();
+  const playGrummelSound = useGrummelSounds(sound.enabled);
+
+  // Each Grummel act plays its sound at the moment it fits the animation.
+  const onGrummelAct = useCallback(
+    (act: GrummelAct) => {
+      if (act === "thief") playGrummelSound("giggle", 1800);
+      else if (act === "window") playGrummelSound("giggle", 1700);
+      else if (act === "lights") playGrummelSound("laugh", 1650);
+      else if (act === "chimney") playGrummelSound("cough", 250);
+      else playGrummelSound("laugh", APP_CONFIG.spinTotalMs * 0.5);
+    },
+    [playGrummelSound],
+  );
+  const grummel = useGrummel({
+    enabled: grummelPref.enabled && !motion.reduced,
+    paused: setupOpen || spinning,
+    onAct: onGrummelAct,
+  });
 
   const { markDrawn } = participants;
+  const { onDrawStart: grummelOnDrawStart, onDrawEnd: grummelOnDrawEnd } = grummel;
   const onStart = useCallback(() => {
     if (sound.enabled) playRandom();
-  }, [sound.enabled, playRandom]);
+    setSpinning(true);
+    setImposter(grummelOnDrawStart());
+  }, [sound.enabled, playRandom, grummelOnDrawStart]);
   const onWinner = useCallback(
     (winner: string) => {
       stop();
       markDrawn(winner);
       setWins((n) => n + 1);
+      setSpinning(false);
+      setImposter(false);
+      grummelOnDrawEnd();
     },
-    [stop, markDrawn],
+    [stop, markDrawn, grummelOnDrawEnd],
   );
   const draw = useDraw(participants.names, { onStart, onWinner });
 
@@ -81,7 +112,7 @@ export function ChristmasGiftGenerator() {
 
   return (
     <div className="relative flex min-h-dvh flex-col">
-      <CozyRoom dimmed={setupOpen} cheerKey={wins > 0 ? String(wins) : undefined} />
+      <CozyRoom dimmed={setupOpen} cheerKey={wins > 0 ? String(wins) : undefined} grummel={grummel.visit} />
       <Snowfall />
       <SnowPlow />
 
@@ -120,6 +151,7 @@ export function ChristmasGiftGenerator() {
           onResetRound={participants.resetRound}
           onOpenSetup={() => openSetup("names")}
           presentation={isPresenting}
+          imposter={imposter}
         />
 
         <div className="flex flex-col items-center gap-3">
@@ -233,6 +265,8 @@ export function ChristmasGiftGenerator() {
         slides={slideshow.slides}
         onAddSlides={slideshow.addFiles}
         onRemoveSlide={slideshow.remove}
+        grummelEnabled={grummelPref.enabled}
+        onToggleGrummel={grummelPref.toggle}
       />
     </div>
   );

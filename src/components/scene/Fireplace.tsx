@@ -9,9 +9,25 @@ const EMBERS = [
 ];
 
 /** Stone fireplace with animated flames, rising embers, candles and stockings. */
-export const Fireplace = memo(function Fireplace({ className }: { className?: string }) {
+const SOOT = [
+  { dx: "-60px", dy: "-40px", r: 16, delay: 0 },
+  { dx: "-25px", dy: "-70px", r: 20, delay: 0.05 },
+  { dx: "10px", dy: "-80px", r: 22, delay: 0.1 },
+  { dx: "45px", dy: "-60px", r: 18, delay: 0.04 },
+  { dx: "75px", dy: "-30px", r: 14, delay: 0.12 },
+  { dx: "-5px", dy: "-30px", r: 24, delay: 0 },
+];
+
+export const Fireplace = memo(function Fireplace({
+  className,
+  sootKey,
+}: {
+  className?: string;
+  /** Set (and changed) to play the Grummel coming down the chimney. */
+  sootKey?: number;
+}) {
   return (
-    <svg viewBox="0 -14 320 314" className={className} aria-hidden="true" focusable="false">
+    <svg viewBox="0 -14 320 314" className={className} overflow="visible" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id="fp-stone" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#6b5550" />
@@ -69,7 +85,7 @@ export const Fireplace = memo(function Fireplace({ className }: { className?: st
       <circle cx="108" cy="276" r="7" fill="#c98a5a" opacity=".6" />
 
       {/* Flames */}
-      <g>
+      <g key={sootKey ?? "flames"} className={sootKey ? "gc-flames" : undefined}>
         <path
           className="origin-base animate-flame"
           d="M160 270c-42 0-50-40-32-66 6 18 14 18 12 0-2-22 10-40 20-58 10 22 22 38 18 58-2 18 8 18 14 0 18 26 10 66-32 66z"
@@ -101,6 +117,36 @@ export const Fireplace = memo(function Fireplace({ className }: { className?: st
           style={{ animationDelay: `${e.delay}s`, ["--drift" as string]: e.drift }}
         />
       ))}
+
+      {sootKey !== undefined && (
+        <g key={sootKey}>
+          {/* Grummel eyes glinting in the dark firebox */}
+          <g className="gc-eyes">
+            {[138, 182].map((x) => (
+              <g key={x}>
+                <circle cx={x} cy="196" r="9" fill="#bff3ff" />
+                <circle cx={x + (x < 160 ? 3 : -3)} cy="197" r="4" fill="#16202e" />
+                <path
+                  d={`M${x - 12} 194 Q${x} ${x < 160 ? 186 : 188} ${x + 12} 194 L${x + 12} 189 Q${x} 182 ${x - 12} 189 Z`}
+                  fill="#140a08"
+                />
+              </g>
+            ))}
+          </g>
+          {/* Soot cloud bursting out */}
+          {SOOT.map((p, i) => (
+            <circle
+              key={i}
+              cx="160"
+              cy="170"
+              r={p.r}
+              fill={i % 2 ? "#3a3634" : "#55504c"}
+              className="gc-puff"
+              style={{ animationDelay: `${p.delay}s`, ["--dx" as string]: p.dx, ["--dy" as string]: p.dy }}
+            />
+          ))}
+        </g>
+      )}
 
       {/* Hearth */}
       <rect x="38" y="286" width="244" height="14" rx="3" fill="#7d6863" />

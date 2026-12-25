@@ -4,6 +4,7 @@ import type { SnowSheetLayer } from "@/lib/snowSheet";
 import { SnowSheets } from "../SnowSheets";
 import { SantaSleigh } from "./SantaSleigh";
 import { Snowman } from "./Snowman";
+import { GrummelHead } from "./grummel/GrummelArt";
 
 /*
  * Performance note: the window is a stack of layers. The large SVGs (sky, landscape, frame)
@@ -59,6 +60,62 @@ interface PanoramaWindowProps {
   className?: string;
   /** Changes whenever a winner is drawn – the snowman cheers once per change. */
   cheerKey?: string;
+  /** Set (and changed) when the Grummel peeks in through the window. */
+  grummelKey?: number;
+}
+
+/** Upper-left pane, above the snowman and clear of the headline (viewBox units). */
+const GRUMMEL_PANE = { x: 128, y: 38, w: 112, h: 108 };
+
+/** The Grummel rises behind the glass, fogs it up, draws a frown and ducks away. */
+function GrummelAtWindow() {
+  const { x, y, w, h } = GRUMMEL_PANE;
+  return (
+    <div
+      className="absolute overflow-hidden"
+      style={{ left: pct(x, VB_W), top: pct(y, VB_H), width: pct(w, VB_W), height: pct(h, VB_H) }}
+    >
+      <svg viewBox={`0 0 ${w} ${h}`} className="absolute inset-0 h-full w-full overflow-visible">
+        <defs>
+          <radialGradient id="gw-fog">
+            <stop offset="0" stopColor="#ffffff" stopOpacity=".9" />
+            <stop offset=".7" stopColor="#e8eefc" stopOpacity=".5" />
+            <stop offset="1" stopColor="#e8eefc" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        {/* Glowing eyes in the dark first */}
+        <g className="gw-eyes">
+          {[42, 68].map((ex) => (
+            <ellipse
+              key={ex}
+              cx={ex}
+              cy="62"
+              rx="6"
+              ry="3.4"
+              fill="#f4d03f"
+              style={{ filter: "drop-shadow(0 0 4px #f4d03f)" }}
+            />
+          ))}
+        </g>
+        {/* The head rises from behind the window bar */}
+        <g className="gw-head">
+          <g transform="translate(8 6) scale(.8)">
+            <GrummelHead />
+          </g>
+        </g>
+        {/* Breath fogs the glass, a frown is drawn into it */}
+        <ellipse className="gw-fog" cx="56" cy="84" rx="40" ry="22" fill="url(#gw-fog)" />
+        <path
+          className="gw-frown"
+          d="M40 92 Q56 76 72 92 M46 80 l2 2 M64 80 l2 2"
+          stroke="#ffffff"
+          strokeWidth="3"
+          strokeLinecap="round"
+          fill="none"
+        />
+      </svg>
+    </div>
+  );
 }
 
 function Sky() {
@@ -223,7 +280,7 @@ function Frame() {
  * aurora, moon, mountains, forest, a cabin with a smoking chimney, a waving snowman,
  * falling snow, an occasional shooting star – and Santa's sleigh flying past.
  */
-export const PanoramaWindow = memo(function PanoramaWindow({ className, cheerKey }: PanoramaWindowProps) {
+export const PanoramaWindow = memo(function PanoramaWindow({ className, cheerKey, grummelKey }: PanoramaWindowProps) {
   const { vb } = SNOWMAN;
   return (
     <div className={className} style={{ aspectRatio: `${VB_W} / ${VB_H}` }} aria-hidden="true">
@@ -256,8 +313,10 @@ export const PanoramaWindow = memo(function PanoramaWindow({ className, cheerKey
             height: pct(vb.h, VB_H),
           }}
         >
-          <Snowman cheerKey={cheerKey} />
+          <Snowman cheerKey={cheerKey} scaredKey={grummelKey} />
         </svg>
+
+        {grummelKey !== undefined && <GrummelAtWindow key={grummelKey} />}
 
         {/* Falling snow – composited HTML layer */}
         <div className="pw-glass absolute overflow-hidden rounded-[1.1%]" style={glassStyle}>

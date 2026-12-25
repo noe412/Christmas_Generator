@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { useSnowShake } from "@/hooks/useSnowShake";
 import { Confetti } from "./Confetti";
 import { SnowCap } from "./SnowCap";
+import { GrummelHead } from "./scene/grummel/GrummelArt";
 
 interface DrawStageProps {
   phase: DrawPhase;
@@ -22,6 +23,8 @@ interface DrawStageProps {
   onResetRound: () => void;
   onOpenSetup: () => void;
   presentation: boolean;
+  /** The Grummel crashes this shuffle: his name flashes up halfway through. */
+  imposter?: boolean;
 }
 
 const navBtn =
@@ -119,6 +122,21 @@ export function DrawStage(props: DrawStageProps) {
                   style={{ animation: `progress ${APP_CONFIG.spinTotalMs}ms linear forwards` }}
                 />
               </div>
+              {props.imposter && (
+                <div
+                  aria-hidden="true"
+                  className="gi-flash absolute inset-0 grid place-items-center rounded-[var(--radius-card)] bg-night-950/95"
+                  style={{ animationDuration: `${APP_CONFIG.spinTotalMs}ms` }}
+                >
+                  <div className="flex flex-col items-center">
+                    <svg viewBox="0 0 120 130" className="mb-2 h-20 w-auto">
+                      <GrummelHead />
+                    </svg>
+                    <p className="font-display text-5xl font-bold text-[#bff3ff] sm:text-6xl">Grummel?</p>
+                    <p className="mt-2 text-lg text-snow/80">Nice try!</p>
+                  </div>
+                </div>
+              )}
             </div>
           ) : phase === "done" && winner ? (
             <div className="relative">

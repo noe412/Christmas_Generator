@@ -1,4 +1,5 @@
 import { memo } from "react";
+import { GrummelArm } from "./grummel/GrummelArt";
 
 const LIGHT_COLORS = ["#ffd36b", "#ff6b6b", "#7fd1ff", "#b7f774", "#ffa7e1"];
 
@@ -44,9 +45,28 @@ const ORNAMENTS = [
 ];
 
 /** Decorated Christmas tree with a glowing star, twinkling lights, ornaments and presents. */
-export const ChristmasTree = memo(function ChristmasTree({ className }: { className?: string }) {
+/** The blue present (the one the Grummel steals). */
+function BluePresent() {
   return (
-    <svg viewBox="0 0 280 400" className={className} aria-hidden="true" focusable="false">
+    <>
+      <rect x="166" y="352" width="60" height="40" rx="4" fill="#3d7fb8" />
+      <rect x="190" y="352" width="11" height="40" fill="#f7f1e6" />
+      <rect x="166" y="366" width="60" height="9" fill="#f7f1e6" />
+      <path d="M195 352c-9-10-20-4-12 2zM195 352c9-10 20-4 12 2z" fill="#f7f1e6" />
+    </>
+  );
+}
+
+export const ChristmasTree = memo(function ChristmasTree({
+  className,
+  thiefKey,
+}: {
+  className?: string;
+  /** Set (and changed) to play the Grummel stealing a present. */
+  thiefKey?: number;
+}) {
+  return (
+    <svg viewBox="0 0 280 400" className={className} overflow="visible" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id="tree-tier" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#2f7a55" />
@@ -137,10 +157,9 @@ export const ChristmasTree = memo(function ChristmasTree({ className }: { classN
         <rect x="46" y="360" width="64" height="10" fill="#f2c14e" />
         <path d="M78 340c-12-14-26-6-16 3zM78 340c12-14 26-6 16 3z" fill="#f2c14e" />
 
-        <rect x="166" y="352" width="60" height="40" rx="4" fill="#3d7fb8" />
-        <rect x="190" y="352" width="11" height="40" fill="#f7f1e6" />
-        <rect x="166" y="366" width="60" height="9" fill="#f7f1e6" />
-        <path d="M195 352c-9-10-20-4-12 2zM195 352c9-10 20-4 12 2z" fill="#f7f1e6" />
+        <g key={thiefKey ?? "blue"} className={thiefKey ? "gr-gone" : undefined}>
+          <BluePresent />
+        </g>
 
         <rect x="114" y="364" width="50" height="30" rx="4" fill="#2f7a55" />
         <rect x="114" y="364" width="50" height="6" rx="3" fill="#000" opacity=".12" />
@@ -149,6 +168,33 @@ export const ChristmasTree = memo(function ChristmasTree({ className }: { classN
         <path d="M139 364c-9-10-20-4-12 2zM139 364c9-10 20-4 12 2z" fill="#e0424f" />
         <circle cx="139" cy="364" r="2.6" fill="#b8323f" />
       </g>
+
+      {thiefKey !== undefined && (
+        <g key={thiefKey}>
+          {/* "Just borrowing!" note left on the empty spot */}
+          <g className="gr-note">
+            <rect x="170" y="350" width="54" height="34" rx="2" fill="#fdf6e3" />
+            <text x="197" y="364" textAnchor="middle" fontSize="8.5" fill="#5a3f80" fontWeight="700">
+              Just
+            </text>
+            <text x="197" y="374" textAnchor="middle" fontSize="8.5" fill="#5a3f80" fontWeight="700">
+              borrowing!
+            </text>
+            <text x="216" y="382" textAnchor="end" fontSize="6" fill="#7d5aa6">
+              – G.
+            </text>
+          </g>
+          {/* The arm reaches in from the right and carries the present away */}
+          <g className="gr-arm">
+            <g className="gr-carried">
+              <BluePresent />
+            </g>
+            <g transform="translate(176 344) scale(.62)">
+              <GrummelArm />
+            </g>
+          </g>
+        </g>
+      )}
     </svg>
   );
 });

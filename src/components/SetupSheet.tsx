@@ -1,6 +1,7 @@
 import { useId } from "react";
 import { Sheet } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
+import { APP_CONFIG } from "@/config";
 import type { AddResult } from "@/hooks/useParticipants";
 import type { Slide } from "@/hooks/useSlideshow";
 import { ParticipantsPanel } from "./ParticipantsPanel";
@@ -23,6 +24,8 @@ interface SetupSheetProps {
   slides: readonly Slide[];
   onAddSlides: (files: Iterable<File>) => number;
   onRemoveSlide: (id: string) => void;
+  grummelEnabled: boolean;
+  onToggleGrummel: () => void;
 }
 
 const TABS: { id: SetupTab; label: string }[] = [
@@ -80,6 +83,35 @@ export function SetupSheet(props: SetupSheetProps) {
         ) : (
           <SlideshowPanel slides={props.slides} onAdd={props.onAddSlides} onRemove={props.onRemoveSlide} />
         )}
+      </div>
+      <div className="mt-8 flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+        <div>
+          <p id={`${baseId}-grummel-label`} className="font-medium">
+            Grummel visits
+          </p>
+          <p className="mt-0.5 text-sm text-snow/55">
+            Every {APP_CONFIG.grummel.everyNthDraw}th draw and after {APP_CONFIG.grummel.idleMs / 60000} quiet minutes
+            he gets up to mischief.
+          </p>
+        </div>
+        <button
+          type="button"
+          role="switch"
+          aria-checked={props.grummelEnabled}
+          aria-labelledby={`${baseId}-grummel-label`}
+          onClick={props.onToggleGrummel}
+          className={cn(
+            "relative h-7 w-12 shrink-0 rounded-full transition-colors",
+            props.grummelEnabled ? "bg-[#7d5aa6]" : "bg-white/20",
+          )}
+        >
+          <span
+            className={cn(
+              "absolute top-1 left-1 size-5 rounded-full bg-snow shadow transition-transform",
+              props.grummelEnabled && "translate-x-5",
+            )}
+          />
+        </button>
       </div>
     </Sheet>
   );

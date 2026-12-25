@@ -16,6 +16,16 @@ Von Freesound bezogen (Vorhör-Fassung in 128 kbit/s), Stille am Anfang entfernt
 
 CC0 erlaubt jede Nutzung ohne Namensnennung; die Urheber sind hier trotzdem genannt.
 
+### Grummel-Effekte (Freesound, CC0)
+
+| Datei                | Länge | Titel / Urheber                      | Quelle                                                        | Lizenz                                                        |
+| -------------------- | ----- | ------------------------------------ | ------------------------------------------------------------- | ------------------------------------------------------------- |
+| `grummel/giggle.mp3` | 1,1 s | „Gremlin Giggle“ von griffinbelcourt | <https://freesound.org/people/griffinbelcourt/sounds/879602/> | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `grummel/laugh.mp3`  | 1,6 s | „Mocking Laughter“ von CreepyKing    | <https://freesound.org/people/CreepyKing/sounds/842291/>      | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `grummel/cough.mp3`  | 3,6 s | „Smoker cough“ von riippumattog      | <https://freesound.org/people/riippumattog/sounds/788869/>    | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+
+Stille an Anfang und Ende entfernt, auf etwa −16 LUFS angeglichen. Die Figur „Grummel“ ist eine eigene Zeichnung dieses Projekts.
+
 ### Von Pixabay (vom Maintainer heruntergeladen und bereitgestellt)
 
 Die Dateinamen folgen dem Download-Muster von Pixabay (Urheber, Titel, Inhalts-ID). Die Seiten selbst wurden nicht online geprüft; die Inhalts-ID führt zur Quelle (`https://pixabay.com/` → Suche nach der ID). Aufbereitet wie oben (15 s, −17 LUFS).

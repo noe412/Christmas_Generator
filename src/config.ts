@@ -9,6 +9,15 @@ export const APP_CONFIG = {
   drawnStorageKey: "christmas_gift_generator_drawn_v1",
   /** localStorage key for the sound preference. */
   soundStorageKey: "christmas_gift_generator_sound_v1",
+  /** localStorage key for the Grummel visits switch. */
+  grummelStorageKey: "christmas_gift_generator_grummel_v1",
+  /** Grummel visits: on every n-th draw and after this much quiet time. */
+  grummel: {
+    everyNthDraw: 5,
+    idleMs: 3 * 60 * 1000,
+    /** Pause between the winner reveal and a Grummel act triggered by that draw. */
+    afterWinnerMs: 1800,
+  },
   /** localStorage key for the animation preference ("system" | "on" | "off"). */
   motionStorageKey: "christmas_gift_generator_motion_v1",
   /** Interval between name swaps during the draw animation (ms). */

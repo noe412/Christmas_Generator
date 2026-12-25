@@ -76,6 +76,20 @@ Das ✨-Symbol in der Werkzeugleiste schaltet alle Animationen (Feuer, Schnee, W
 - Standardmäßig folgt die App der System-Einstellung **„Bewegung reduzieren“** (Windows: Einstellungen → Barrierefreiheit → Visuelle Effekte → _Animationseffekte_; macOS/iOS: Bedienungshilfen → Bewegung). Ist sie aktiv, startet die App ohne Animationen.
 - Mit dem Schalter lässt sich das jederzeit überstimmen; die Wahl wird gespeichert.
 
+## Grummel, der Winter-Troll
+
+Ab und zu schleicht sich **Grummel** in die Stube, ein lila Troll mit Strickmütze, der gerne Unfug treibt. Er erscheint **bei jeder 5. Auslosung** (kurz nach dem Gewinner) und **nach 3 Minuten ohne Auslosung**. Jedes Mal wählt er zufällig einen dieser Streiche:
+
+| Streich                    | Was passiert                                                                                                                                                                     |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Geschenkedieb**          | Das Licht flackert, ein langer Arm greift unter den Baum und zieht das blaue Geschenk weg. Zurück bleibt ein Zettel „Just borrowing!“, kurz danach liegt das Geschenk wieder da. |
+| **Gesicht am Fenster**     | Draußen leuchten Augen auf, dann taucht Grummel am Fenster auf, haucht die Scheibe an und malt ein Grummel-Gesicht. Der Schneemann zittert.                                      |
+| **Lichterketten-Sabotage** | Grummel schwingt sich an der Lichterkette herunter, und alle Lichter gehen aus, bis er wieder verschwindet.                                                                      |
+| **Rußwolke im Kamin**      | Aus dem Kamin pufft eine Rußwolke, das Feuer wird klein, und im Dunkeln blinzeln zwei Augen. Dazu ein Husten.                                                                    |
+| **Möchtegern-Gewinner**    | Beim Mischen blitzt plötzlich „Grummel?“ auf: „Nice try!“. Der echte Gewinner steht da schon fest und wird ganz normal gezogen.                                                  |
+
+Grummel lässt sich unter **Names → „Grummel visits“** ausschalten. Ist „Animationen aus“ gewählt, bleibt er automatisch weg. Seine Geräusche laufen nur bei eingeschaltetem Ton.
+
 ## Ton
 
 Das Lautsprecher-Symbol in der Werkzeugleiste schaltet die Jingles an oder aus. Die Einstellung wird gespeichert.
