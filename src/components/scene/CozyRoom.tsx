@@ -3,25 +3,13 @@ import { cn } from "@/lib/utils";
 import { ChristmasTree } from "./ChristmasTree";
 import { Fireplace } from "./Fireplace";
 import { StringLights } from "./StringLights";
-import { GrummelHanging } from "./grummel/GrummelArt";
-import type { GrummelVisit } from "@/hooks/useGrummel";
 import { PanoramaWindow } from "./PanoramaWindow";
 
 /**
  * Decorative, fixed background scene: a cosy living room on a winter night.
  * Purely visual – hidden from assistive technology. Animations stop with prefers-reduced-motion.
  */
-export const CozyRoom = memo(function CozyRoom({
-  dimmed = false,
-  cheerKey,
-  grummel = null,
-}: {
-  dimmed?: boolean;
-  cheerKey?: string;
-  /** The Grummel's current appearance, if any. */
-  grummel?: GrummelVisit | null;
-}) {
-  const keyFor = (act: GrummelVisit["act"]) => (grummel?.act === act ? grummel.key : undefined);
+export const CozyRoom = memo(function CozyRoom({ dimmed = false, cheerKey }: { dimmed?: boolean; cheerKey?: string }) {
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-night-950">
       {/* Wall with subtle wallpaper stripes */}
@@ -44,11 +32,10 @@ export const CozyRoom = memo(function CozyRoom({
         style={{ background: "radial-gradient(closest-side, oklch(0.82 0.15 70 / 0.12), transparent)" }}
       />
 
-      <StringLights className="absolute inset-x-0 top-0 h-12 w-full sm:h-16" sabotageKey={keyFor("lights")} />
+      <StringLights className="absolute inset-x-0 top-0 h-12 w-full sm:h-16" />
 
       <PanoramaWindow
         cheerKey={cheerKey}
-        grummelKey={keyFor("window")}
         className={cn(
           "absolute top-[6vh] left-1/2 w-[min(118vw,111vh)] max-w-none -translate-x-1/2 transition-opacity duration-700 sm:w-[min(96vw,111vh)] lg:w-[min(78vw,111vh)]",
           dimmed ? "opacity-40" : "opacity-75 lg:opacity-100",
@@ -73,14 +60,12 @@ export const CozyRoom = memo(function CozyRoom({
       />
 
       <Fireplace
-        sootKey={keyFor("chimney")}
         className={cn(
           "absolute bottom-[7vh] left-[-6vw] h-[38vh] w-auto transition-opacity duration-700 sm:left-[1vw] sm:h-[44vh] lg:left-[3vw] lg:h-[52vh]",
           dimmed ? "opacity-35" : "opacity-30 sm:opacity-60 lg:opacity-100",
         )}
       />
       <ChristmasTree
-        thiefKey={keyFor("thief")}
         className={cn(
           "absolute right-[-10vw] bottom-[3vh] h-[52vh] w-auto transition-opacity duration-700 sm:right-[1vw] sm:h-[62vh] lg:right-[3vw] lg:h-[78vh]",
           dimmed ? "opacity-35" : "opacity-30 sm:opacity-60 lg:opacity-100",
@@ -92,20 +77,6 @@ export const CozyRoom = memo(function CozyRoom({
         className="absolute inset-0"
         style={{ background: "radial-gradient(ellipse at center, transparent 55%, oklch(0 0 0 / 0.55))" }}
       />
-
-      {/* Grummel: darkness that comes with some acts, and the Grummel on the string lights */}
-      {grummel && grummel.act !== "window" && (
-        <div key={`dark-${grummel.key}`} className={`grummel-dark grummel-dark-${grummel.act}`} />
-      )}
-      {grummel?.act === "lights" && (
-        <svg
-          key={`hang-${grummel.key}`}
-          viewBox="0 0 84 170"
-          className="gl-hang absolute top-[3vh] left-[14vw] h-[24vh] w-auto overflow-visible sm:top-[4vh]"
-        >
-          <GrummelHanging />
-        </svg>
-      )}
     </div>
   );
 });

@@ -22,7 +22,6 @@ Vorschau unter <https://noe412.github.io/Christmas_Generator/v2/>; die stabile V
 
 ### Geändert
 
-- **Grummel, der Winter-Troll** (eigene Figur): erscheint bei jeder 5. Auslosung und nach 3 Minuten Ruhe mit einem von fünf Streichen (Geschenkedieb, Gesicht am Fenster, Lichterketten-Sabotage, Rußwolke im Kamin, Möchtegern-Gewinner); drei CC0-Geräusche; abschaltbar.
 - Präsentationsmodus ohne Skalierungs-Hack: kompakte Bühne unten, das Fenster bleibt sichtbar, Steuerung oben rechts.
 - Für Tablets und Fernseher optimiert: Die Höhen passen sich der Bildschirmhöhe an (iPad im Querformat, auch mit Safari-Leiste, ohne Scrollen); Fotos in der Slideshow werden vollständig statt beschnitten gezeigt; Vollbild auch auf älteren iPadOS-Versionen.
 - Design-Tokens nativ in Tailwind 4 (`@theme`); `tailwind.config.ts` entfällt.
